@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Fleet Simulator - Nairobi to Thika</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background: #1a1a1a;
+            color: #00ff00;
+            overflow: hidden;
+        }
+        
+        #canvas {
+            display: block;
+            width: 100%;
+            height: 100vh;
+        }
+        
+        #ui {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ff00;
+            padding: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 400px;
+            z-index: 100;
+        }
+        
+        #ui div {
+            margin: 5px 0;
+        }
+        
+        .label {
+            color: #00aa00;
+            font-weight: bold;
+        }
+        
+        .value {
+            color: #00ff00;
+            margin-left: 10px;
+        }
+        
+        .warning {
+            color: #ffaa00;
+        }
+        
+        .critical {
+            color: #ff3333;
+            font-weight: bold;
+        }
+        
+        #routeInfo {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ff00;
+            padding: 15px;
+            font-size: 12px;
+            line-height: 1.5;
+            max-width: 300px;
+            z-index: 100;
+        }
+        
+        .stop-item {
+            margin: 8px 0;
+            padding: 5px;
+            border-left: 3px solid #00aa00;
+            padding-left: 10px;
+        }
+        
+        .stop-item.completed {
+            border-left-color: #005500;
+            opacity: 0.6;
+        }
+        
+        .stop-item.current {
+            border-left-color: #ffff00;
+            background: rgba(255, 255, 0, 0.1);
+        }
+        
+        .stop-item.next {
+            border-left-color: #ff6600;
+        }
+        
+        #messages {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid #00ff00;
+            padding: 10px;
+            font-size: 12px;
+            max-width: 400px;
+            max-height: 150px;
+            overflow-y: auto;
+            z-index: 100;
+        }
+        
+        .message {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 2px solid #00ff00;
+            padding-left: 8px;
+        }
+        
+        .message.info {
+            color: #00ff00;
+        }
+        
+        .message.success {
+            color: #00ff00;
+            border-left-color: #00aa00;
+        }
+        
+        .message.error {
+            color: #ff3333;
+            border-left-color: #ff0000;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    
+    <div id="ui">
+        <div><span class="label">SPEED:</span><span class="value" id="speed">0.0 km/h</span></div>
+        <div><span class="label">RPM:</span><span class="value" id="rpm">0</span></div>
+        <div><span class="label">GEAR:</span><span class="value" id="gear">N</span></div>
+        <div><span class="label">THROTTLE:</span><span class="value" id="throttle">0%</span></div>
+        <div style="margin-top: 10px; border-top: 1px solid #00aa00; padding-top: 10px;">
+            <div><span class="label">FUEL:</span><span class="value" id="fuel">0L</span></div>
+            <div><span class="label">PASSENGERS:</span><span class="value" id="passengers">0/50</span></div>
+            <div><span class="label">MONEY:</span><span class="value" id="money">KES 0</span></div>
+        </div>
+        <div style="margin-top: 10px; border-top: 1px solid #00aa00; padding-top: 10px;">
+            <div><span class="label">TIME:</span><span class="value" id="time">00:00</span></div>
+            <div><span class="label">DISTANCE:</span><span class="value" id="distance">0.0 km</span></div>
+        </div>
+        <div style="margin-top: 10px; border-top: 1px solid #00aa00; padding-top: 10px; font-size: 11px;">
+            <div>W/A - Steer</div>
+            <div>SPACE - Brake</div>
+            <div>↑/↓ - Throttle</div>
+            <div>R - Reverse</div>
+        </div>
+    </div>
+    
+    <div id="routeInfo">
+        <div style="color: #ffff00; margin-bottom: 10px; font-weight: bold;">ROUTE: NAIROBI → THIKA</div>
+        <div id="stopsList"></div>
+    </div>
+    
+    <div id="messages"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
